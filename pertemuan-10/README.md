@@ -26,4 +26,5 @@ C. Menambahkan method internal ***buatKodeBayarPelunasan(string $tanggalKode)***
 D. Menambahkan method validasi pelunasan, yaitu ***simpanPelunasan()*** sebelum data pembayaran disimpan.
 Tambahkan method *simpanPelunasan(string $kodeSewa, string $metodeBayar, ?string $namaFileBukti =
 null)* pada berkas *application\models\Pembayaran_model.php*     
-E.    
+
+6. Melakukan pengujian akhir aplikasi P10
