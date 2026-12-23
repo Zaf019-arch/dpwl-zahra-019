@@ -643,6 +643,28 @@ class Pembayaran_model
         throw new RuntimeException('Putusan verifikasi tidak tersimpan.');
       }
 
+      // Perbaikan P12: DP valid mengubah transaksi menjadi 'disetujui' dan
+      // kendaraannya menjadi 'disewa' (syarat serah terima dan pelunasan).
+      if ($statusBaru === self::STATUS_TERVERIFIKASI) {
+        $this->siapkan(
+          "UPDATE t_sewa SET status_sewa = 'disetujui'
+            WHERE kode_sewa = ? AND status_sewa = 'diajukan'",
+          's',
+          [(string) $dp['kode_sewa']],
+          'Pembaruan status transaksi'
+        )->close();
+
+        $this->siapkan(
+          "UPDATE t_mobil m
+            INNER JOIN t_pilih p ON p.no_plat = m.no_plat
+            SET m.status_unit = 'disewa'
+            WHERE p.kode_sewa = ?",
+          's',
+          [(string) $dp['kode_sewa']],
+          'Pembaruan status kendaraan'
+        )->close();
+      }
+
       $this->db->commit();
     } catch (Throwable $e) {
       $this->db->rollback();
@@ -680,7 +702,7 @@ AND b.sttus_byr = 'valid'
 FROM t_sewa s
 INNER JOIN t_penyewa p
 ON p.user_plg = s.user_plg
-WHERE s.status_sewa IN ('disetujui', 'lunas')
+WHERE s.status_sewa IN ('disetujui', 'aktif', 'lunas')
 AND EXISTS (
 SELECT 1
 FROM t_pilih tp
@@ -989,7 +1011,7 @@ throw new RuntimeException(
 }
 if (!in_array(
 $transaksi['status_sewa'],
-['disetujui', 'lunas'],
+['disetujui', 'aktif', 'lunas'],
 true
 )) {
 throw new RuntimeException(
@@ -1100,7 +1122,7 @@ $stmt = $this->db->prepare(
 "UPDATE t_sewa
 SET status_sewa = 'lunas'
 WHERE kode_sewa = ?
-AND status_sewa IN ('disetujui', 'lunas')"
+AND status_sewa IN ('disetujui', 'aktif', 'lunas')"
 );
 if (!$stmt) {
 throw new RuntimeException(

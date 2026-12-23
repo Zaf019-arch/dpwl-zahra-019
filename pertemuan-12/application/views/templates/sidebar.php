@@ -66,13 +66,18 @@ search"></i>
 </a>
 </li>
 <li>
+<a href="<?= htmlspecialchars(site_url('admin/serah-terima'), ENT_QUOTES, 'UTF-8') ?>">
+<i class="fa fa-key"></i> <span>Serah Terima</span>
+</a>
+</li>
+<li>
 <a href="<?= htmlspecialchars(site_url('admin/pembayaran/pelunasan'), ENT_QUOTES, 'UTF-8') ?>">
 <i class="fa fa-credit-card"></i> <span>Pelunasan Transaksi</span>
 </a>
 </li>
 <li>
-<a href="<?= htmlspecialchars(site_url('admin/serah-terima'), ENT_QUOTES, 'UTF-8') ?>">
-<i class="fa fa-key"></i> <span>Serah Terima</span>
+<a href="<?= htmlspecialchars(site_url('admin/pengembalian'), ENT_QUOTES, 'UTF-8') ?>">
+<i class="fa fa-undo"></i> <span>Pengembalian Kendaraan</span>
 </a>
 </li>
 
